@@ -10,7 +10,7 @@
     "typecheck:runner": "tsc --noEmit -p tsconfig.runner.json",
     "lint": "tsc --noEmit && tsc --noEmit -p tsconfig.runner.json",
     "test": "vitest run",
-    "build:runner": "esbuild runner/cli.ts --bundle --platform=node --target=node20 --format=esm --outfile=dist-runner/cli.mjs",
+    "build:runner": "esbuild runner/cli.ts --bundle --platform=node --target=node20 --format=esm --outfile=dist-runner/cli.mjs --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
     "cli": "node dist-runner/cli.mjs"
   },
   "dependencies": {

@@ -26,7 +26,12 @@ export function wilsonInterval(
 }
 
 function clamp01(value: number): number {
-  if (value < 0) return 0;
-  if (value > 1) return 1;
+  if (!(value > 0)) return 0;
+  if (!(value < 1)) return 1;
+  // An all-pass or all-fail Wilson end is exactly 0 or 1. The score
+  // formula can land one ulp inside the unit interval, which is still
+  // that closed bound.
+  if (value <= Number.EPSILON) return 0;
+  if (1 - value <= Number.EPSILON) return 1;
   return value;
 }
